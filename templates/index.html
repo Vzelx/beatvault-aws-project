@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4>All Tracks</h4>
+    <a href="{{ url_for('upload') }}" class="btn btn-primary">+ Upload Track</a>
+</div>
+
+{% if tracks %}
+<div class="row g-3">
+    {% for track in tracks %}
+    <div class="col-md-4">
+        <div class="card p-3">
+            <h5 class="mb-1">{{ track.title }}</h5>
+            <p class="text-muted mb-2">{{ track.artist }}</p>
+            <small class="text-muted d-block mb-3">Uploaded by {{ track.uploader }}</small>
+            <a href="{{ url_for('play', track_id=track.id) }}" class="btn btn-primary btn-sm">▶ Play</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="text-center mt-5 text-muted">
+    <h5>No tracks yet. Be the first to upload!</h5>
+</div>
+{% endif %}
+{% endblock %}
